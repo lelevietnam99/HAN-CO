@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Chiết Tự Hán Cổ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập chung với tông màu thiên nhiên, mộc mạc */
+        :root {
+            --bg-color: #f4f1ea; /* Màu nền be nhạt (màu giấy thô) */
+            --text-color: #3e3b32; /* Màu chữ xám nâu */
+            --primary-color: #556b2f; /* Xanh lá thẫm (Olive) */
+            --accent-color: #8b7355; /* Nâu vỏ cây */
+            --card-bg: #ffffff;
+            --border-color: #dcd7cb;
+        }
+
+        /* Tính năng trượt mượt mà khi bấm vào link */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-family: "Playfair Display", serif;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* PHẦN 1: DANH SÁCH BONG BÓNG (NAVIGATION) */
+        .bubble-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .bubble-link {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: transform 0.2s ease;
+        }
+
+        .bubble-link:hover {
+            transform: translateY(-5px);
+        }
+
+        .bubble {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(85, 107, 47, 0.1);
+            transition: 0.3s;
+        }
+
+        .bubble:hover {
+            box-shadow: 0 6px 15px rgba(85, 107, 47, 0.2);
+            background-color: #faf9f5;
+        }
+
+        .bubble .char {
+            font-size: 3rem;
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .bubble .name {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 8px;
+            color: var(--accent-color);
+        }
+
+        /* PHẦN 2: CHI TIẾT CÁC TỪ VỰNG */
+        .word-section {
+            margin-top: 2rem;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            /* Đoạn này giúp khi trượt xuống, thẻ không bị sát mép trên cùng của trình duyệt */
+            scroll-margin-top: 2rem; 
+        }
+
+        .word-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .word-character {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-right: 2rem;
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+            line-height: 1;
+        }
+
+        .word-info h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .word-info .meaning {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .components h3, .mnemonics h3 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 0.8rem;
+            margin-top: 0;
+        }
+
+        .components ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .components li {
+            background: #fdfbf7;
+            margin-bottom: 0.8rem;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .components li strong {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+        }
+
+        .story {
+            background-color: #fdfbf7;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .story h4 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .highlight-word {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Nút quay lại danh sách bong bóng */
+        .back-to-top {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <h1>Sổ Tay Chiết Tự Hán Cổ</h1>
+        <p>Học nhẹ nhàng, nhớ sâu sắc</p>
+    </header>
+
+    <main>
+        <nav class="bubble-grid">
+            <a href="#word-nang" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">能</span>
+                    <span class="name">Năng</span>
+                </div>
+            </a>
+
+            <a href="#word-nhan" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">忍</span>
+                    <span class="name">Nhẫn</span>
+                </div>
+            </a>
+            <a href="#word-cu" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">舉</span>
+                    <span class="name">Cử</span>
+                </div>
+            </a>
+            <a href="#word-dong" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">動</span>
+                    <span class="name">Động</span>
+                </div>
+            </a>
+            </nav>
+
+        <section class="word-section">
+
+            <article id="word-nang" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">能</div>
+                    <div class="word-info">
+                        <h2>Năng</h2>
+                        <p class="meaning">Năng lực, có thể, tài năng</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>厶 (Tư/Khư):</strong> Cá nhân, sự riêng tư.</li>
+                        <li><strong>月 (Nhục/Nguyệt):</strong> Miếng thịt hoặc mặt trăng.</li>
+                        <li><strong>匕 (Tỷ):</strong> Cái muỗng (thìa) hoặc con dao găm nhỏ.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <h4>Hệ "tâm hồn ăn uống":</h4>
+                        <p>"Để có đủ sức khỏe và <span class="highlight-word">năng lực (能)</span> làm việc xuất chúng, một người phải <span class="highlight-word">lén lút (厶)</span> bồi bổ bằng cách xơi hết một <span class="highlight-word">tảng thịt (月)</span> khổng lồ bằng cả hai cái <span class="highlight-word">muỗng (匕 匕)</span> cùng một lúc."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+
+            <article id="word-nhan" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">忍</div>
+                    <div class="word-info">
+                        <h2>Nhẫn</h2>
+                        <p class="meaning">Nhẫn nhịn, chịu đựng</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>刃 (Nhận):</strong> Lưỡi dao sắc bén.</li>
+                        <li><strong>心 (Tâm):</strong> Trái tim.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"<span class="highlight-word">Nhẫn (忍)</span> là trạng thái khi bị một <span class="highlight-word">lưỡi dao (刃)</span> kề ngay trên <span class="highlight-word">trái tim (心)</span> mà vẫn phải giữ được bình tĩnh, không manh động."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-cu" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">舉</div>
+                    <div class="word-info">
+                        <h2>Cử</h2>
+                        <p class="meaning">Nâng lên, cất lên, bầu chọn, hành động</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>與 (Dữ/Dự):</strong> Cùng với, tham gia, ban cho. (Nếu nhìn kỹ chữ cổ, bộ phận này ghép từ chữ Đồng - cùng nhau, và hình ảnh nhiều bàn tay đan vào nhau).</li>
+                        <li><strong>手 (Thủ):</strong> Bàn tay (nằm ở dưới cùng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để <span class="highlight-word">nâng lên (舉)</span> một trọng trách hay tổ chức một sự kiện lớn (như khoa cử, bầu cử), không thể chỉ dựa vào một bàn <span class="highlight-word">tay (手)</span> đơn độc, mà tất cả mọi người phải <span class="highlight-word">cùng tham gia (與)</span> và chung sức góp tay vào."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-dong" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">動</div>
+                    <div class="word-info">
+                        <h2>Động</h2>
+                        <p class="meaning">Chuyển động, hành động, làm việc</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>重 (Trọng):</strong> Nặng, sức nặng, quan trọng.</li>
+                        <li><strong>力 (Lực):</strong> Sức lực, sức mạnh (hình dáng nét chữ giống như bắp tay đang gồng lên vung gánh nặng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để làm <span class="highlight-word">chuyển động (動)</span> một vật rất <span class="highlight-word">nặng (重)</span>, ta bắt buộc phải dốc hết <span class="highlight-word">sức lực (力)</span> ra để đẩy nó đi."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            </section>
+    </main>
+
+</body>
+</html>
