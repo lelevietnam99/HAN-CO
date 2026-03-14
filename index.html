@@ -3,229 +3,1553 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sáu Nẻo Hạnh Phúc | Những Câu Đạo Lý Hay</title>
+    <title>Sổ Tay Chiết Tự Hán Cổ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
     <style>
-        /* CSS phong cách Thiền Tĩnh Tịch, Trang Nhã */
+        /* Thiết lập chung với tông màu thiên nhiên, mộc mạc */
         :root {
-            --bg-color: #fdfcf8; /* Màu nền kem nhạt, thanh tịnh */
-            --text-color: #333333;
-            --primary-color: #8B5A2B; /* Màu nâu mộc mạc */
-            --accent-color: #d4af37; /* Màu vàng kim tinh tế */
-            --serif-font: 'Playfair Display', serif; /* Phông chữ cổ điển cho danh ngôn */
-            --sans-font: 'Montserrat', sans-serif; /* Phông chữ hiện đại cho văn bản chính */
+            --bg-color: #f4f1ea; /* Màu nền be nhạt (màu giấy thô) */
+            --text-color: #3e3b32; /* Màu chữ xám nâu */
+            --primary-color: #556b2f; /* Xanh lá thẫm (Olive) */
+            --accent-color: #8b7355; /* Nâu vỏ cây */
+            --card-bg: #ffffff;
+            --border-color: #dcd7cb;
+        }
+
+        /* Tính năng trượt mượt mà khi bấm vào link */
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: var(--sans-font);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
             padding: 0;
-            line-height: 1.8;
-            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Tải phông chữ từ Google Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
-
-        /* Thiết kế Header trang nhã */
         header {
+            background-color: var(--primary-color);
+            color: white;
             text-align: center;
-            padding: 80px 20px 40px;
-            background-image: linear-gradient(to bottom, rgba(253, 252, 248, 0.8), var(--bg-color)), url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=1920');
-            background-size: cover;
-            background-position: center;
-            border-bottom: 2px solid var(--accent-color);
-            margin-bottom: 60px;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         header h1 {
-            font-family: var(--serif-font);
-            color: var(--primary-color);
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 700;
+            margin: 0;
+            font-size: 2.5rem;
+            font-family: "Playfair Display", serif;
+            letter-spacing: 1px;
         }
 
         header p {
-            font-size: 1.3rem;
-            font-style: italic;
-            color: #555555;
-            max-width: 600px;
-            margin: 0 auto;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
 
-        /* Container chính chứa các câu đạo lý */
-        .container {
+        main {
             max-width: 900px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 2rem 1rem;
         }
 
-        /* Thiết kế hình ảnh chính tích hợp danh ngôn */
-        .main-quote-image {
-            width: 100%;
-            height: auto;
-            border: 8px solid var(--accent-color);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            display: block;
-            margin: 0 auto 60px auto;
-            object-fit: cover;
-            transition: transform 0.3s ease;
+        /* PHẦN 1: DANH SÁCH BONG BÓNG (NAVIGATION) */
+        .bubble-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px dashed var(--border-color);
         }
 
-        .main-quote-image:hover {
-            transform: scale(1.02);
-        }
-
-        /* Grid hiển thị 6 câu danh ngôn */
-        .quotes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 40px;
-        }
-
-        /* Thiết kế từng thẻ danh ngôn (quote card) */
-        .quote-card {
-            background-color: #ffffff;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border-left: 5px solid var(--primary-color);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .quote-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-left-color: var(--accent-color);
-        }
-
-        /* Biểu tượng nhỏ trang trí */
-        .quote-card::before {
-            content: "“";
-            font-family: var(--serif-font);
-            font-size: 5rem;
-            color: rgba(212, 175, 55, 0.2);
-            position: absolute;
-            top: -20px;
-            left: 10px;
-        }
-
-        .quote-text-container {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Phông chữ serif cổ điển cho danh ngôn */
-        .quote-english {
-            font-family: var(--serif-font);
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-style: italic;
-        }
-
-        .quote-vietnamese {
-            font-size: 1.15rem;
+        .bubble-link {
+            text-decoration: none;
             color: var(--text-color);
-            margin-bottom: 20px;
-        }
-        
-        /* Căn lề đều 2 bên cho bài dài */
-        .quote-paragraph {
-            text-align: justify;
+            transition: transform 0.2s ease;
         }
 
-        .author {
-            display: block;
-            margin-top: 25px;
-            font-size: 1.1rem;
-            color: #777777;
+        .bubble-link:hover {
+            transform: translateY(-5px);
+        }
+
+        .bubble {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(85, 107, 47, 0.1);
+            transition: 0.3s;
+        }
+
+        .bubble:hover {
+            box-shadow: 0 6px 15px rgba(85, 107, 47, 0.2);
+            background-color: #faf9f5;
+        }
+
+        .bubble .char {
+            font-size: 3rem;
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .bubble .name {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 8px;
+            color: var(--accent-color);
+        }
+
+        /* PHẦN 2: CHI TIẾT CÁC TỪ VỰNG */
+        .word-section {
+            margin-top: 2rem;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            /* Đoạn này giúp khi trượt xuống, thẻ không bị sát mép trên cùng của trình duyệt */
+            scroll-margin-top: 2rem; 
+        }
+
+        .word-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .word-character {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-right: 2rem;
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+            line-height: 1;
+        }
+
+        .word-info h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .word-info .meaning {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
             font-style: italic;
-            text-align: right;
-            padding-right: 15px;
-            border-top: 1px solid #eeeeee;
-            padding-top: 15px;
         }
 
-        /* Responsive design */
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.5rem;
-            }
-            header p {
-                font-size: 1.1rem;
-            }
-            .quotes-grid {
-                grid-template-columns: 1fr;
-            }
+        .components h3, .mnemonics h3 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 0.8rem;
+            margin-top: 0;
         }
+
+        .components ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .components li {
+            background: #fdfbf7;
+            margin-bottom: 0.8rem;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .components li strong {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+        }
+
+        .story {
+            background-color: #fdfbf7;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .story h4 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .highlight-word {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Nút quay lại danh sách bong bóng */
+        .back-to-top {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Sáu Nẻo Hạnh Phúc</h1>
+    <header id="top">
+        <h1>Sổ Tay Chiết Tự Hán Cổ</h1>
+        <p>Học nhẹ nhàng, nhớ sâu sắc</p>
     </header>
 
-    <main class="container">
-        
-        <img class="main-quote-image" src="anh1.jpg" alt="Sáu Nẻo Hạnh Phúc - Một bức tranh minh họa nghệ thuật kết hợp 6 câu danh ngôn">
-        
-        <div class="quotes-grid">
-
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">When prosperity comes, knowing how to stay humble and avoid arrogance is happiness.</p>
-                    <p class="quote-vietnamese">(Khi sự thuận cảnh đến, biết cách giữ khiêm tốn và tránh kiêu ngạo là hạnh phúc.)</p>
+    <main>
+        <nav class="bubble-grid">
+            <a href="#word-nang" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">能</span>
+                    <span class="name">Năng</span>
                 </div>
-            </div>
+            </a>
 
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">When adversity strikes, knowing how to find meaning so as not to fall into despair is happiness.</p>
-                    <p class="quote-vietnamese">(Khi nghịch cảnh xảy ra, biết cách lý giải để không rơi vào tuyệt vọng là hạnh phúc.)</p>
+            <a href="#word-nhan" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">忍</span>
+                    <span class="name">Nhẫn</span>
                 </div>
-            </div>
-
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">When seeing those superior to us, feeling admiration instead of envy is happiness.</p>
-                    <p class="quote-vietnamese">(Khi nhìn thấy những người giỏi hơn mình, cảm thấy ngưỡng mộ thay vì ghen tị là hạnh phúc.)</p>
+            </a>
+            <a href="#word-cu" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">舉</span>
+                    <span class="name">Cử</span>
                 </div>
-            </div>
-
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">When seeing those less fortunate, offering guidance instead of contempt is happiness.</p>
-                    <p class="quote-vietnamese">(Khi nhìn thấy những người kém may mắn hơn, hãy đưa ra hướng dẫn thay vì coi thường là hạnh phúc.)</p>
+            </a>
+            <a href="#word-dong" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">動</span>
+                    <span class="name">Động</span>
                 </div>
-            </div>
-
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">For the many kindnesses we cannot fully repay, keeping them in our hearts is happiness.</p>
-                    <p class="quote-vietnamese">(Đối với nhiều ân nghĩa mà chúng ta không thể đền đáp trọn vẹn, nhưng dặn lòng không quên là hạnh phúc.)</p>
+            </a>
+            <a href="#word-than" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">身</span>
+                    <span class="name">Thân</span>
                 </div>
-            </div>
-
-            <div class="quote-card">
-                <div class="quote-text-container">
-                    <p class="quote-english">For the many grudges we encounter, letting go of revenge is also happiness.</p>
-                    <p class="quote-vietnamese">(Đối với nhiều thù oán trong đời, ta không bận tâm báo thù cũng là hạnh phúc.)</p>
+            </a>
+            <a href="#word-thinh" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">聽</span>
+                    <span class="name">Thính</span>
                 </div>
-            </div>
+            </a>
+            <a href="#word-quan" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">官</span>
+                    <span class="name">Quan</span>
+                </div>
+            </a>
+            <a href="#word-vi" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">為</span>
+                    <span class="name">Vi</span>
+                </div>
+            </a>
+            <a href="#word-thi" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">視</span>
+                    <span class="name">Thị</span>
+                </div>
+            </a>
+            <a href="#word-ty" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">鼻</span>
+                    <span class="name">Tỵ</span>
+                </div>
+            </a>
+            <a href="#word-khuu" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">嗅</span>
+                    <span class="name">Khứu</span>
+                </div>
+            </a>
+            <a href="#word-thiet" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">舌</span>
+                    <span class="name">Thiệt</span>
+                </div>
+            </a>
+            <a href="#word-vi-taste" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">味</span>
+                    <span class="name">Vị</span>
+                </div>
+            </a>
+            <a href="#word-lung" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">聾</span>
+                    <span class="name">Lung</span>
+                </div>
+            </a>
+            <a href="#word-long" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">龍</span>
+                    <span class="name">Long</span>
+                </div>
+            </a>
+            <a href="#word-manh" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">盲</span>
+                    <span class="name">Manh</span>
+                </div>
+            </a>
+            <a href="#word-gia" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">者</span>
+                    <span class="name">Giả</span>
+                </div>
+            </a>
+            <a href="#word-ngon" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">言</span>
+                    <span class="name">Ngôn</span>
+                </div>
+            </a>
+            <a href="#word-a" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">啞</span>
+                    <span class="name">Á</span>
+                </div>
+            </a>
+            <a href="#word-nhuoc" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">若</span>
+                    <span class="name">Nhược</span>
+                </div>
+            </a>
+            <a href="#word-vi-co" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">爲</span>
+                    <span class="name">Vi</span>
+                </div>
+            </a>
+            <a href="#word-tran" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">塵</span>
+                    <span class="name">Trần</span>
+                </div>
+            </a>
+            <a href="#word-loc" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">鹿</span>
+                    <span class="name">Lộc</span>
+                </div>
+            </a>
+            <a href="#word-cau" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">垢</span>
+                    <span class="name">Cấu</span>
+                </div>
+            </a>
+            <a href="#word-so" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">所</span>
+                    <span class="name">Sở</span>
+                </div>
+            </a>
+            <a href="#word-tro" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">阻</span>
+                    <span class="name">Trở</span>
+                </div>
+            </a>
+            <a href="#word-tac" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">則</span>
+                    <span class="name">Tắc</span>
+                </div>
+            </a>
+            <a href="#word-han" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">汗</span>
+                    <span class="name">Hãn</span>
+                </div>
+            </a>
+            <a href="#word-tiet" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">泄</span>
+                    <span class="name">Tiết</span>
+                </div>
+            </a>
+            <a href="#word-suong" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">暢</span>
+                    <span class="name">Sướng</span>
+                </div>
+            </a>
+            <a href="#word-duong" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">昜</span>
+                    <span class="name">Dương</span>
+                </div>
+            </a>
+            <a href="#word-co" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">故</span>
+                    <span class="name">Cố</span>
+                </div>
+            </a>
+            <a href="#word-moc-tam" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">沐</span>
+                    <span class="name">Mộc</span>
+                </div>
+            </a>
+            <a href="#word-duc" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">浴</span>
+                    <span class="name">Dục</span>
+                </div>
+            </a>
+            <a href="#word-nghi" class="bubble-link">
+                <div class="bubble">
+                    <span class="char">宜</span>
+                    <span class="name">Nghi</span>
+                </div>
+            </a>
+            </nav>
 
-        </div>
+        <section class="word-section">
 
-        <span class="author">- Collected (Sưu tầm) -</span>
+            <article id="word-nang" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">能</div>
+                    <div class="word-info">
+                        <h2>Năng</h2>
+                        <p class="meaning">Năng lực, có thể, tài năng</p>
+                    </div>
+                </div>
 
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>厶 (Tư/Khư):</strong> Cá nhân, sự riêng tư.</li>
+                        <li><strong>月 (Nhục/Nguyệt):</strong> Miếng thịt hoặc mặt trăng.</li>
+                        <li><strong>匕 (Tỷ):</strong> Cái muỗng (thìa) hoặc con dao găm nhỏ.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <h4>Hệ "tâm hồn ăn uống":</h4>
+                        <p>"Để có đủ sức khỏe và <span class="highlight-word">năng lực (能)</span> làm việc xuất chúng, một người phải <span class="highlight-word">lén lút (厶)</span> bồi bổ bằng cách xơi hết một <span class="highlight-word">tảng thịt (月)</span> khổng lồ bằng cả hai cái <span class="highlight-word">muỗng (匕 匕)</span> cùng một lúc."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+
+            <article id="word-nhan" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">忍</div>
+                    <div class="word-info">
+                        <h2>Nhẫn</h2>
+                        <p class="meaning">Nhẫn nhịn, chịu đựng</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>刃 (Nhận):</strong> Lưỡi dao sắc bén.</li>
+                        <li><strong>心 (Tâm):</strong> Trái tim.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"<span class="highlight-word">Nhẫn (忍)</span> là trạng thái khi bị một <span class="highlight-word">lưỡi dao (刃)</span> kề ngay trên <span class="highlight-word">trái tim (心)</span> mà vẫn phải giữ được bình tĩnh, không manh động."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-cu" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">舉</div>
+                    <div class="word-info">
+                        <h2>Cử</h2>
+                        <p class="meaning">Nâng lên, cất lên, bầu chọn, hành động</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>與 (Dữ/Dự):</strong> Cùng với, tham gia, ban cho. (Nếu nhìn kỹ chữ cổ, bộ phận này ghép từ chữ Đồng - cùng nhau, và hình ảnh nhiều bàn tay đan vào nhau).</li>
+                        <li><strong>手 (Thủ):</strong> Bàn tay (nằm ở dưới cùng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để <span class="highlight-word">nâng lên (舉)</span> một trọng trách hay tổ chức một sự kiện lớn (như khoa cử, bầu cử), không thể chỉ dựa vào một bàn <span class="highlight-word">tay (手)</span> đơn độc, mà tất cả mọi người phải <span class="highlight-word">cùng tham gia (與)</span> và chung sức góp tay vào."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-dong" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">動</div>
+                    <div class="word-info">
+                        <h2>Động</h2>
+                        <p class="meaning">Chuyển động, hành động, làm việc</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>重 (Trọng):</strong> Nặng, sức nặng, quan trọng.</li>
+                        <li><strong>力 (Lực):</strong> Sức lực, sức mạnh (hình dáng nét chữ giống như bắp tay đang gồng lên vung gánh nặng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để làm <span class="highlight-word">chuyển động (動)</span> một vật rất <span class="highlight-word">nặng (重)</span>, ta bắt buộc phải dốc hết <span class="highlight-word">sức lực (力)</span> ra để đẩy nó đi."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-than" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">身</div>
+                    <div class="word-info">
+                        <h2>Thân</h2>
+                        <p class="meaning">Thân thể, bản thân, cái mình</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>身 (Thân):</strong> Bản thân chữ này là một bộ thủ (bộ Thân). Đây là một chữ tượng hình (vẽ lại hình ảnh thực tế).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>Chữ <span class="highlight-word">Thân (身)</span> vẽ lại hình dáng nhìn nghiêng của một cơ thể người đang đứng: phần vạch ngắn trên cùng là phần đầu, phần chữ nhật phình to ở giữa là phần <span class="highlight-word">thân/bụng</span> (trong giáp cốt văn cổ, đây là hình ảnh bụng người phụ nữ mang thai), và nét phẩy xước dài ở dưới cùng là đôi chân đang vững chãi bước đi.</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-thinh" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">聽</div>
+                    <div class="word-info">
+                        <h2>Thính</h2>
+                        <p class="meaning">Lắng nghe, nghe theo, thấu hiểu</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>耳 (Nhĩ):</strong> Lỗ tai (lắng nghe).</li>
+                        <li><strong>王 (Vương):</strong> Vị vua (thể hiện sự tôn trọng tuyệt đối).</li>
+                        <li><strong>十 (Thập):</strong> Số mười (chỉ sự trọn vẹn, toàn diện).</li>
+                        <li><strong>目 (Mục):</strong> Con mắt (quan sát).</li>
+                        <li><strong>一 (Nhất):</strong> Số một (sự tập trung, chuyên tâm).</li>
+                        <li><strong>心 (Tâm):</strong> Trái tim (sự đồng cảm).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Nghệ thuật <span class="highlight-word">lắng nghe (聽)</span> đích thực đòi hỏi ta phải dùng <span class="highlight-word">tai (耳)</span> nghe với sự tôn trọng xem người đối diện như một vị <span class="highlight-word">vua (王)</span>, dùng <span class="highlight-word">mười (十)</span> ánh <span class="highlight-word">mắt (目)</span> để quan sát tập trung, và dành trọn <span class="highlight-word">một (一)</span> <span class="highlight-word">trái tim (心)</span> chân thành để đồng cảm và thấu hiểu trọn vẹn người nói."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-quan" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">官</div>
+                    <div class="word-info">
+                        <h2>Quan</h2>
+                        <p class="meaning">Quan lại, chính phủ, cơ quan hành chính</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>宀 (Miên):</strong> Mái nhà (tượng trưng cho công đường, nha môn, nơi làm việc của nhà nước).</li>
+                        <li><strong>𠂤 (Đôi):</strong> Gò đất, đống, hoặc sự tụ tập đông đảo (hình dáng phần dưới giống các khối xếp chồng lên nhau, tượng trưng cho vô số sổ sách, hồ sơ hoặc bá tánh).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Một vị <span class="highlight-word">quan (官)</span> phụ mẫu là người ngồi làm việc dưới <span class="highlight-word">mái nhà (宀)</span> công đường để giải quyết một <span class="highlight-word">núi (𠂤)</span> sổ sách, công việc chất cao nhằm chăm lo cho đời sống nhân dân."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-vi" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">為</div>
+                    <div class="word-info">
+                        <h2>Vi (Vị)</h2>
+                        <p class="meaning">Làm, chế tạo, trở thành, vì (mục đích/ai đó)</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>爪 (Trảo):</strong> Bàn tay (hướng từ trên chụp xuống) hoặc móng vuốt.</li>
+                        <li><strong>Phần giữa:</strong> Hình dáng biến thể của một con voi (hoặc có thể tưởng tượng là một người đang khom lưng gánh vác).</li>
+                        <li><strong>灬 (Hỏa):</strong> Bốn chấm hỏa, ngọn lửa (tượng trưng cho sức nóng, sự nhiệt huyết, hoặc những giọt mồ hôi rơi xuống).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để <span class="highlight-word">làm nên (為)</span> đại nghiệp, con người phải dùng chính <span class="highlight-word">bàn tay (爪)</span> của mình khom lưng gánh vác công việc, lao động miệt mài đến mức mồ hôi tuôn rơi như <span class="highlight-word">lửa (灬)</span> đốt."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-thi" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">視</div>
+                    <div class="word-info">
+                        <h2>Thị</h2>
+                        <p class="meaning">Nhìn, xem, coi xét, thị lực</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>示 (Kỳ/Thị):</strong> Điềm báo, chỉ cho thấy. (Hình dáng gốc giống một chiếc bàn để dâng lễ vật, quan sát các hiện tượng tự nhiên).</li>
+                        <li><strong>見 (Kiến):</strong> Nhìn thấy, trông thấy. (Gồm bộ 目 - con mắt ở trên và bộ 儿 - người ở dưới, tức là hình ảnh một người đang mở to mắt nhìn).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Để <span class="highlight-word">nhìn (視)</span> thấu suốt mọi sự lý trên đời, con người ta không chỉ dùng đôi mắt để chứng <span class="highlight-word">kiến (見)</span>, mà còn phải biết quan sát, chiêm nghiệm những <span class="highlight-word">điềm báo (示)</span> từ tự nhiên và đất trời xung quanh."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-ty" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">鼻</div>
+                    <div class="word-info">
+                        <h2>Tỵ</h2>
+                        <p class="meaning">Cái mũi, hít ngửi, sự khởi đầu</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>自 (Tự):</strong> Bản thân, tự mình. (Thực ra, hình gốc cổ đại của chữ này chính là hình vẽ cái mũi con người).</li>
+                        <li><strong>田 (Điền):</strong> Thửa ruộng, cánh đồng.</li>
+                        <li><strong>廾 (Củng):</strong> Hai bàn tay khum lại, nâng lên.</li>
+                    </ul>
+                    <p style="color: var(--accent-color); font-size: 0.95rem; font-style: italic; margin-left: 1rem;">
+                        * Ghi chú nhỏ: Phần dưới gồm 田 và 廾 thực chất ghép lại thành chữ 畀 (Tí), nghĩa là ban cho, tặng cho.
+                    </p>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    <div class="story">
+                        <p>"Khi <span class="highlight-word">tự mình (自)</span> cày cấy vất vả ngoài <span class="highlight-word">đồng ruộng (田)</span>, người nông dân mệt nhọc đến mức phải dùng cả <span class="highlight-word">hai bàn tay (廾)</span> để quệt vội những giọt mồ hôi lấm tấm trên chóp <span class="highlight-word">mũi (鼻)</span>."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-khuu" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">嗅</div>
+                    <div class="word-info">
+                        <h2>Khứu</h2>
+                        <p class="meaning">Ngửi, hít ngửi (khứu giác)</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>口 (Khẩu):</strong> Cái miệng (liên quan đến các cơ quan trên khuôn mặt và đường hô hấp).</li>
+                        <li><strong>自 (Tự):</strong> Bản thân (hình gốc là cái mũi, như đã phân tích ở chữ Tỵ).</li>
+                        <li><strong>犬 (Khuyển):</strong> Con chó.</li>
+                    </ul>
+                    <p style="color: var(--accent-color); font-size: 0.95rem; font-style: italic; margin-left: 1rem;">
+                        * Ghi chú: Chữ 自 (mũi) ghép với 犬 (chó) tạo thành chữ 臭 (Xú - mùi hương/mùi hôi), vì chó là loài dùng mũi để nhận biết mùi vô cùng nhạy bén.
+                    </p>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "quan sát tự nhiên"):</h4>
+                        <p>"Chú <span class="highlight-word">chó (犬)</span> nhỏ ngậm chặt <span class="highlight-word">miệng (口)</span>, hếch chiếc <span class="highlight-word">mũi (自)</span> ươn ướt của mình lên không trung để <span class="highlight-word">hít ngửi (嗅)</span> những mùi hương thoang thoảng từ cây cỏ xung quanh."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "tâm hồn ăn uống"):</h4>
+                        <p>"Mỗi khi thấy món ăn ngon đưa đến gần <span class="highlight-word">miệng (口)</span>, người ta thường dùng chiếc <span class="highlight-word">mũi (自)</span> thính như <span class="highlight-word">chó (犬)</span> săn của mình để <span class="highlight-word">hít ngửi (嗅)</span> hương vị hấp dẫn đó trước tiên."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-thiet" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">舌</div>
+                    <div class="word-info">
+                        <h2>Thiệt</h2>
+                        <p class="meaning">Cái lưỡi, lời nói</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>千 (Thiên):</strong> Một nghìn, số nhiều.</li>
+                        <li><strong>口 (Khẩu):</strong> Cái miệng.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "thưởng thức hương vị"):</h4>
+                        <p>"Nhờ có chiếc <span class="highlight-word">lưỡi (舌)</span> nằm gọn trong <span class="highlight-word">miệng (口)</span>, con người mới có thể nếm và phân biệt được cả <span class="highlight-word">ngàn (千)</span> hương vị hoa trái ngọt lành của tự nhiên."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "tài ăn nói"):</h4>
+                        <p>"Người có tài hùng biện có thể uốn chiếc <span class="highlight-word">lưỡi (舌)</span> của mình để thốt ra hàng <span class="highlight-word">ngàn (千)</span> lời lẽ hay đẹp từ trong <span class="highlight-word">miệng (口)</span>."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-vi-taste" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">味</div>
+                    <div class="word-info">
+                        <h2>Vị</h2>
+                        <p class="meaning">Mùi vị, hương vị, nếm</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>口 (Khẩu):</strong> Cái miệng (cơ quan vị giác).</li>
+                        <li><strong>未 (Vị):</strong> Vị trí thứ 8 trong 12 địa chi, mang nghĩa là "chưa" (chưa tới, chưa xong). Nguồn gốc chữ này vẽ hình một cái cây có cành lá vươn dài xum xuê ở ngọn, biểu thị sự sinh trưởng đang tiếp diễn.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "hương vị thiên nhiên"):</h4>
+                        <p>"Người đi rừng hái quả trên <span class="highlight-word">cây (未)</span> đưa vào <span class="highlight-word">miệng (口)</span> nếm thử xem <span class="highlight-word">hương vị (味)</span> đã chín mọng hay là <span class="highlight-word">chưa (未)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "thưởng thức ẩm thực"):</h4>
+                        <p>"Một món ăn thanh đạm ngon thực sự là khi đưa vào <span class="highlight-word">miệng (口)</span> nếm, <span class="highlight-word">hương vị (味)</span> tuyệt vời của nó cứ đọng lại mãi nơi đầu lưỡi mà <span class="highlight-word">chưa (未)</span> chịu tan đi."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-lung" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">聾</div>
+                    <div class="word-info">
+                        <h2>Lung</h2>
+                        <p class="meaning">Điếc, lãng tai</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>龍 (Long):</strong> Con rồng (biểu tượng của sức mạnh thiên nhiên, sấm sét dội vang).</li>
+                        <li><strong>耳 (Nhĩ):</strong> Lỗ tai (cơ quan thính giác).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "sức mạnh thiên nhiên"):</h4>
+                        <p>"Tiếng gầm thét gọi sấm chớp của <span class="highlight-word">loài rồng (龍)</span> thiêng dội vang trên bầu trời to lớn đến mức làm chấn động cả màng <span class="highlight-word">nhĩ (耳)</span>, khiến người ta tạm thời bị ù <span class="highlight-word">điếc (聾)</span> không nghe thấy tiếng động nào khác."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "truyền thuyết dân gian"):</h4>
+                        <p>"Dân gian thường có câu chuyện vui rằng loài <span class="highlight-word">rồng (龍)</span> dẫu uy nghi lẫm liệt, bay lượn trên mây cao nhưng thực chất <span class="highlight-word">lỗ tai (耳)</span> của chúng lại bị <span class="highlight-word">điếc (聾)</span>, hoàn toàn thanh tịnh trước những ồn ào dưới mặt đất."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-long" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">龍</div>
+                    <div class="word-info">
+                        <h2>Long</h2>
+                        <p class="meaning">Con rồng, biểu tượng của vua chúa, sự phi thường</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>立 (Lập):</strong> Đứng thẳng. (Trong Giáp cốt văn cổ, phần này vẽ hình chiếc sừng lớn hoặc vương miện uy nghi trên đầu rồng).</li>
+                        <li><strong>月 (Nguyệt/Nhục):</strong> Mặt trăng hoặc Nhục (thịt). (Chỉ thân hình đồ sộ, cuồn cuộn sức mạnh của rồng).</li>
+                        <li><strong>Phần bên phải:</strong> Cấu tạo tượng hình mô phỏng lớp vảy, móng vuốt và chiếc đuôi dài đang uốn lượn lẩn khuất trong mây.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "tự nhiên huyền bí"):</h4>
+                        <p>"Dưới ánh sáng tỏ của vầng <span class="highlight-word">trăng (月)</span>, một sinh vật huyền thoại với chiếc sừng kiêu hãnh <span class="highlight-word">đứng sừng sững (立)</span> uy nghi. Thân hình nó mang lớp vảy cứng cáp, quẫy chiếc đuôi dài uốn lượn bay lên không trung, đó chính là thần <span class="highlight-word">rồng (龍)</span> mang mưa tưới mát cho ruộng đồng."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "tượng hình dũng mãnh"):</h4>
+                        <p>"Chữ <span class="highlight-word">Rồng (龍)</span> mang dáng dấp của một sinh vật dũng mãnh vươn mình <span class="highlight-word">đứng thẳng (立)</span>, mang trên mình sức mạnh thể <span class="highlight-word">chất (月)</span> vô song, cùng chiếc đuôi dài mạnh mẽ vút trong gió, gạt phăng mọi trở ngại trên đường bay."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+           <article id="word-manh" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">盲</div>
+                    <div class="word-info">
+                        <h2>Manh</h2>
+                        <p class="meaning">Mù lòa, không nhìn thấy (khiếm thị)</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>亡 (Vong):</strong> Mất mát, tiêu tan, không còn nữa.</li>
+                        <li><strong>目 (Mục):</strong> Con mắt, thị giác.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/tự nhiên"):</h4>
+                        <p>"Đôi <span class="highlight-word">mắt (目)</span> con người trong veo tựa như mặt hồ thu nước trong vắt, nếu lỡ vẩn đục và <span class="highlight-word">đánh mất (亡)</span> đi ánh sáng thì sẽ vĩnh viễn chìm vào bóng tối <span class="highlight-word">mù lòa (盲)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic trực diện"):</h4>
+                        <p>"Một người bị thương tổn mà <span class="highlight-word">mất đi (亡)</span> chức năng của đôi <span class="highlight-word">mắt (目)</span> thì người đó sẽ rơi vào cảnh <span class="highlight-word">mù (盲)</span> lòa."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-gia" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">者</div>
+                    <div class="word-info">
+                        <h2>Giả</h2>
+                        <p class="meaning">Người, kẻ, đại từ chỉ người hoặc sự vật (học giả, tác giả)</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>耂 (Lão):</strong> Người già, bậc lão thành (đây là dạng viết biến thể của chữ 老 - Lão khi ghép chữ).</li>
+                        <li><strong>日 (Nhật):</strong> Mặt trời, ngày tháng (có một số dị bản viết nét giống chữ 白 - Bạch, nhưng gốc chữ thường được hiểu là Nhật).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "chiêm nghiệm tự nhiên"):</h4>
+                        <p>"Một <span class="highlight-word">người (者)</span> được coi là từng trải, hiểu biết sâu rộng thì hẳn phải là một bậc <span class="highlight-word">lão (耂)</span> thành đã sống qua biết bao nhiêu <span class="highlight-word">ngày (日)</span> tháng thăng trầm, ngắm nhìn mặt trời mọc rồi lặn đằng sau núi."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic học thuật"):</h4>
+                        <p>"Những <span class="highlight-word">người (者)</span> đạt đến độ chín về học thức (như học giả) thường là những bậc <span class="highlight-word">người già (耂)</span> đã dành vô số <span class="highlight-word">ngày (日)</span> đêm miệt mài nghiên cứu sách vở."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-ngon" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">言</div>
+                    <div class="word-info">
+                        <h2>Ngôn</h2>
+                        <p class="meaning">Lời nói, ngôn ngữ, nói ra</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>亠 (Đầu):</strong> Nét chấm ngang ở trên cùng (có thể liên tưởng đến phần đầu, nơi khởi nguồn của những ý nghĩ).</li>
+                        <li><strong>二 (Nhị):</strong> Số hai (tượng trưng cho nhiều tầng lớp, sự lặp lại, hoặc những luồng âm thanh lan tỏa).</li>
+                        <li><strong>口 (Khẩu):</strong> Cái miệng (cơ quan phát âm).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/chiêm nghiệm"):</h4>
+                        <p>"Một <span class="highlight-word">lời nói (言)</span> hay tựa như cơn gió khởi nguồn từ ý nghĩ trong <span class="highlight-word">đầu (亠)</span>, hóa thành những làn sóng âm thanh tầng tầng lớp lớp (<span class="highlight-word">hai - 二</span>) vang vọng ra khỏi chiếc <span class="highlight-word">miệng (口)</span> lan tỏa giữa không gian bao la."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "đối nhân xử thế"):</h4>
+                        <p>"Người xưa răn dạy rằng, <span class="highlight-word">lời nói (言)</span> cất lên phải được suy nghĩ thấu đáo trong <span class="highlight-word">đầu (亠)</span>, uốn lưỡi cân nhắc kỹ <span class="highlight-word">hai (二)</span> lần trước khi thực sự thốt ra khỏi <span class="highlight-word">miệng (口)</span> để tránh làm tổn thương người khác."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-a" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">啞</div>
+                    <div class="word-info">
+                        <h2>Á</h2>
+                        <p class="meaning">Câm, không nói được, lặng lẽ, khàn tiếng</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>口 (Khẩu):</strong> Cái miệng (cơ quan phát âm).</li>
+                        <li><strong>亞 (Á):</strong> Xếp thứ hai (như á quân), kém hơn. Hình dáng chữ này gợi sự bế tắc, che lấp, giống như một lối đi hay một căn phòng bị bịt kín các ngả.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Khi <span class="highlight-word">cái miệng (口)</span> của một người dường như bị một vật gì đó che lấp, chặn đứng như một lối đi <span class="highlight-word">bịt kín (亞)</span>, họ đành lặng lẽ đứng im giữa đất trời, trở thành một người <span class="highlight-word">câm (啞)</span> không thể cất thành lời."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic trực diện"):</h4>
+                        <p>"Một người có chức năng của chiếc <span class="highlight-word">miệng (口)</span> bị khiếm khuyết, bị <span class="highlight-word">kém hơn (亞)</span> so với những người bình thường, thì đó là người bị <span class="highlight-word">câm (啞)</span>."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-nhuoc" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">若</div>
+                    <div class="word-info">
+                        <h2>Nhược</h2>
+                        <p class="meaning">Như, dường như, nếu như, cỏ non</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>艹 (Thảo):</strong> Cỏ cây, thảo mộc.</li>
+                        <li><strong>右 (Hữu):</strong> Bên phải. (Bản thân chữ Hữu được ghép từ bộ 又 - Hựu: bàn tay phải và bộ 口 - Khẩu: cái miệng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Hình ảnh một người đang dùng tay <span class="highlight-word">phải (右)</span> để nhẹ nhàng hái những ngọn <span class="highlight-word">cỏ (艹)</span> non xanh mướt, dường <span class="highlight-word">như (若)</span> đưa ta về lại với chốn đồng quê vô cùng thanh bình."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic/so sánh"):</h4>
+                        <p>"<span class="highlight-word">Nếu như (若)</span> bạn quan sát kỹ bụi <span class="highlight-word">cỏ (艹)</span> mọc rậm rạp ở phía bên tay <span class="highlight-word">phải (右)</span>, bạn sẽ thấy chúng dường <span class="highlight-word">như (若)</span> đều tăm tắp, ngọn nào cũng giống hệt <span class="highlight-word">như (若)</span> ngọn nấy."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-vi-co" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">爲</div>
+                    <div class="word-info">
+                        <h2>Vi (Vị)</h2>
+                        <p class="meaning">Làm, hành động, kiến tạo (chữ nguyên bản cổ xưa của 為)</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>爪 (Trảo):</strong> Bàn tay (hướng từ trên chụp xuống để cầm nắm, thao tác hoặc dẫn dắt).</li>
+                        <li><strong>Phần thân dưới:</strong> Trong giáp cốt văn cổ, toàn bộ phần phức tạp bên dưới này vẽ lại nguyên vẹn hình dáng một con voi to lớn đang bước đi (với chiếc vòi vươn ra và các chân).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Từ thuở hồng hoang khai khẩn đất đai, con người đã biết dùng <span class="highlight-word">bàn tay (爪)</span> của mình để vỗ về, thuần phục và dắt một con <span class="highlight-word">voi</span> to lớn ra đồng <span class="highlight-word">làm việc (爲)</span> cày cấy, mở mang bờ cõi."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "hành động"):</h4>
+                        <p>"Để <span class="highlight-word">kiến tạo (爲)</span> nên những thành quả vĩ đại như sức vóc của loài <span class="highlight-word">voi</span>, chúng ta phải thực sự bắt tay vào <span class="highlight-word">làm (爲)</span> bằng chính <span class="highlight-word">đôi bàn tay (爪)</span> của mình chứ không chỉ nói suông."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-tran" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">塵</div>
+                    <div class="word-info">
+                        <h2>Trần</h2>
+                        <p class="meaning">Bụi bặm, đất cát nhỏ li ti, cõi đời</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>鹿 (Lộc):</strong> Con hươu, con nai (đại diện cho những sinh vật hiền hòa, nhanh nhẹn trong rừng).</li>
+                        <li><strong>土 (Thổ):</strong> Đất, mặt đất, vùng đồng bằng.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "thiên nhiên hoang dã"):</h4>
+                        <p>"Giữa cánh đồng rộng lớn, một đàn <span class="highlight-word">hươu (鹿)</span> hoang dã đang phi nước đại băng qua vùng <span class="highlight-word">đất (土)</span> khô cằn, từng nhịp vó của chúng cuộn lên không trung thành những đám <span class="highlight-word">bụi (塵)</span> mờ ảo bay theo chiều gió."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "dấu vết mộc mạc"):</h4>
+                        <p>"Người đi rừng muốn tìm thấy đàn <span class="highlight-word">nai (鹿)</span> hiền lành thì phải tĩnh lặng quan sát những dấu chân in trên nền <span class="highlight-word">đất (土)</span> xốp, trước khi những cơn gió thổi <span class="highlight-word">bụi (塵)</span> bay đến che lấp đi mọi vết tích."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-loc" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">鹿</div>
+                    <div class="word-info">
+                        <h2>Lộc</h2>
+                        <p class="meaning">Con hươu, con nai</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành (Phân tích tượng hình):</h3>
+                    <ul>
+                        <li><strong>Phần trên cùng (广 và nét chấm):</strong> Tượng trưng cho phần đầu và cặp sừng đâm nhánh vươn cao kiêu hãnh của chú hươu.</li>
+                        <li><strong>Phần thân giữa:</strong> Khối hình chữ nhật có nét chia bên trong vẽ lại thân hình thon dài, chắc khỏe và những đốm vằn đặc trưng trên lưng hươu sao.</li>
+                        <li><strong>Phần dưới cùng (比 - Tỷ):</strong> Hình ảnh cặp chân trước và chân sau đang gập lại, vươn sải bước nhảy thoăn thoắt trên đồng cỏ.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "tượng hình thiên nhiên"):</h4>
+                        <p>"Chữ <span class="highlight-word">Lộc (鹿)</span> chính là một bức tranh phác họa tuyệt đẹp: Nhìn lên trên thấy <span class="highlight-word">cặp sừng</span> vươn cao, khúc giữa là <span class="highlight-word">thân hình</span> lốm đốm, và dưới cùng là bốn <span class="highlight-word">chiếc chân (比)</span> thoăn thoắt đang sải bước bay qua thảm cỏ xanh."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "mộc mạc/sinh tồn"):</h4>
+                        <p>"Dưới vách đá cheo leo (gợi nhớ nét <span class="highlight-word">广</span> ở trên), một chú <span class="highlight-word">nai (鹿)</span> rừng cẩn trọng mở to đôi mắt (gợi nhớ hình khối chữ nhật ở giữa), rồi vội vàng dùng đôi chân nhanh nhẹn (<span class="highlight-word">比</span>) chạy băng qua khu rừng rậm rạp để tìm suối nước ngọt lành."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-cau" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">垢</div>
+                    <div class="word-info">
+                        <h2>Cấu</h2>
+                        <p class="meaning">Cáu bẩn, dơ dáy, lớp đất bùn bám vào</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>土 (Thổ):</strong> Đất, bùn đất.</li>
+                        <li><strong>后 (Hậu):</strong> Phía sau, đằng sau. (Bộ này đóng vai trò vừa gợi âm vừa gợi ý).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Sau những ngày băng rừng lội suối, lớp bùn <span class="highlight-word">đất (土)</span> bám chặt ở <span class="highlight-word">phía sau (后)</span> gót giày và gấu quần lữ khách sẽ dần khô lại thành những vệt <span class="highlight-word">cáu bẩn (垢)</span> mang đậm dấu ấn của nẻo đường hoang dã."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "lao động đồng áng"):</h4>
+                        <p>"Người nông dân cày cấy vất vả ngoài đồng ruộng, bùn <span class="highlight-word">đất (土)</span> văng lên dính dấp ở <span class="highlight-word">phía sau (后)</span> lưng áo, qua thời gian kết lại thành những vết <span class="highlight-word">ố bẩn (垢)</span> không thể nào gột rửa hết."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-so" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">所</div>
+                    <div class="word-info">
+                        <h2>Sở</h2>
+                        <p class="meaning">Nơi chốn, chỗ, cơ sở</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>戶 (Hộ):</strong> Cánh cửa đơn, mái nhà, hộ gia đình.</li>
+                        <li><strong>斤 (Cân):</strong> Cái rìu (công cụ đốn củi, thợ mộc).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/lao động"):</h4>
+                        <p>"Người tiều phu xưa kia phải dùng chiếc <span class="highlight-word">rìu (斤)</span> sắc bén đốn gỗ rừng về dựng lên một <span class="highlight-word">cánh cửa (戶)</span> vững chãi, từ đó tạo nên một <span class="highlight-word">nơi chốn (所)</span> an toàn để nương tựa qua ngày."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "sinh hoạt gia đình"):</h4>
+                        <p>"Bất cứ một <span class="highlight-word">nơi (所)</span> nào được gọi là nhà thì đằng sau <span class="highlight-word">cánh cửa (戶)</span> gia đình ấy cũng luôn dự phòng sẵn một chiếc <span class="highlight-word">rìu (斤)</span> để chẻ củi, nấu nướng và sinh tồn giữa thiên nhiên."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-tro" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">阻</div>
+                    <div class="word-info">
+                        <h2>Trở</h2>
+                        <p class="meaning">Ngăn cản, cản trở, trở ngại, khó khăn</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>阝 (Phụ):</strong> Gò đất, đồi núi. (Lưu ý: Bộ này khi viết bên trái chữ thì gọi là bộ Phụ - chỉ địa hình đồi núi, khi viết bên phải thì gọi là bộ Ấp - chỉ vùng đất/thôn làng).</li>
+                        <li><strong> 且 (Thả):</strong> Vả lại, tạm thời. (Về mặt tượng hình, chữ này vẽ lại hình ảnh những phiến đá hoặc bục gỗ được xếp chồng lên nhau thành nhiều tầng).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Dòng suối nhỏ đang chảy róc rách trong rừng bỗng bị một <span class="highlight-word">gò đất (阝)</span> nhô cao cùng những tảng đá to <span class="highlight-word">xếp chồng (且)</span> lên nhau chặn đứng lại, gây <span class="highlight-word">cản trở (阻)</span> không cho dòng nước lượn chảy về xuôi."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "hành trình/vượt khó"):</h4>
+                        <p>"Đường đi lên <span class="highlight-word">núi (阝)</span> vốn đã dốc cheo leo, lại <span class="highlight-word">chồng chất (且)</span> thêm biết bao nhiêu cây đổ, đá tảng nằm ngổn ngang làm <span class="highlight-word">trở ngại (阻)</span> bước chân của người lữ khách."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-tac" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">則</div>
+                    <div class="word-info">
+                        <h2>Tắc</h2>
+                        <p class="meaning">Quy tắc, phép tắc, tiêu chuẩn, khuôn mẫu</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>貝 (Bối):</strong> Vỏ sò. (Thời cổ đại, những chiếc vỏ sò đẹp và quý hiếm được dùng làm vật trao đổi, tượng trưng cho tài sản, giá trị).</li>
+                        <li><strong>刂 (Đao):</strong> Con dao, vũ khí. (Đây là dạng viết của bộ 刀 khi nằm ở bên phải chữ).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/sinh hoạt"):</h4>
+                        <p>"Từ thuở xa xưa, khi con người chia chác những <span class="highlight-word">vỏ sò (貝)</span> quý giá thu thập được dưới suối, họ phải dùng <span class="highlight-word">con dao (刂)</span> sắc vạch ra những ranh giới rõ ràng, tạo thành một <span class="highlight-word">quy tắc (則)</span> công bằng để trong bản làng không ai phải tranh cãi."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "giao thương hoang dã"):</h4>
+                        <p>"Khi mang thú rừng đi đổi lấy <span class="highlight-word">vỏ sò (貝)</span>, người xưa thường dùng <span class="highlight-word">dao (刂)</span> khắc những nét lên thân cây để ghi nhớ số lượng, dần dần biến việc khắc vạch đó thành một <span class="highlight-word">phép tắc (則)</span> chung trong việc trao đổi hàng hóa."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-han" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">汗</div>
+                    <div class="word-info">
+                        <h2>Hãn</h2>
+                        <p class="meaning">Mồ hôi, đổ mồ hôi</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>氵 (Thủy):</strong> Nước, chất lỏng (đại diện cho những giọt mồ hôi).</li>
+                        <li><strong>干 (Can):</strong> Cái khiên (vũ khí thời cổ dùng để phòng thủ), sự khô hanh, hoặc sự can dự/làm việc.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/lao động"):</h4>
+                        <p>"Người nông dân vác nông cụ ra đồng <span class="highlight-word">làm việc (干)</span> miệt mài dưới trời nắng gắt đến mức cơ thể tuôn ra những giọt <span class="highlight-word">nước (氵)</span> ướt đẫm lưng áo, đó chính là <span class="highlight-word">mồ hôi (汗)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "luyện võ/vận động"):</h4>
+                        <p>"Khi người luyện võ chuyên tâm rèn luyện, tay cầm <span class="highlight-word">cái khiên (干)</span> không ngừng vung lên đỡ gạt, sự vất vả cường độ cao sẽ vắt kiệt sức lực và hóa thành những giọt <span class="highlight-word">nước (氵)</span> <span class="highlight-word">mồ hôi (汗)</span> tuôn rơi ròng ròng."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-tiet" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">泄</div>
+                    <div class="word-info">
+                        <h2>Tiết</h2>
+                        <p class="meaning">Rò rỉ, tiết ra, xả ra, tuôn chảy</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>氵 (Thủy):</strong> Nước, dòng nước, chất lỏng.</li>
+                        <li><strong>世 (Thế):</strong> Đời, thế gian, thế giới. (Chữ này thời cổ vốn vẽ lại hình ảnh những chiếc lá mọc xum xuê trên cành, mang đậm sức sống của tự nhiên).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Mạch <span class="highlight-word">nước (氵)</span> ngầm ẩn sâu trong vách đá rốt cuộc cũng tìm được khe hở để rỉ rả <span class="highlight-word">tuôn chảy (泄)</span> ra ngoài, mang dòng suối mát lành tưới tắm cho cỏ cây trên khắp <span class="highlight-word">thế gian (世)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic trực diện"):</h4>
+                        <p>"Bất cứ thứ gì chứa <span class="highlight-word">nước (氵)</span> trên <span class="highlight-word">đời (世)</span> này, nếu không được che đậy hay giữ gìn cẩn thận, thì sớm muộn nước cũng sẽ trào ra và <span class="highlight-word">rò rỉ (泄)</span> mất."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-suong" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">暢</div>
+                    <div class="word-info">
+                        <h2>Sướng</h2>
+                        <p class="meaning">Thông suốt, trôi chảy, sảng khoái, vươn ra tự do</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>申 (Thân):</strong> Vươn ra, duỗi ra. (Trong giáp cốt văn, chữ này vẽ hình tia sét kéo dài vươn vút trên bầu trời, tượng trưng cho sự duỗi vươn mạnh mẽ, không bị bó hẹp).</li>
+                        <li><strong>昜 (Dương):</strong> Rực rỡ, rộng mở. (Gồm bộ 日 - Nhật là mặt trời ở trên, tỏa những tia nắng sáng rọi vạn vật ở dưới).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Khi ánh nắng <span class="highlight-word">rực rỡ ấm áp (昜)</span> của buổi ban mai chiếu rọi xuống khu rừng, muôn loài cỏ cây thi nhau <span class="highlight-word">vươn mình duỗi thân (申)</span> đón lấy ánh sáng, tạo nên một bầu không khí sinh trưởng vô cùng <span class="highlight-word">thông suốt, sảng khoái (暢)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "vận động cơ thể"):</h4>
+                        <p>"Mỗi buổi sáng thức dậy, bước ra ngoài đón ánh <span class="highlight-word">nắng mai (昜)</span> ban sơ và hít thở thật sâu, vung tay <span class="highlight-word">vươn vai duỗi người (申)</span> một cái thật mạnh mẽ, khí huyết trong cơ thể sẽ lưu thông, mang lại cảm giác vô cùng <span class="highlight-word">khoan khoái, dễ chịu (暢)</span>."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-duong" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">昜</div>
+                    <div class="word-info">
+                        <h2>Dương</h2>
+                        <p class="meaning">Ánh mặt trời, rực rỡ, bừng sáng, bừng nở</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>日 (Nhật):</strong> Mặt trời, nguồn sáng của vạn vật.</li>
+                        <li><strong>一 (Nhất):</strong> Số một, nhưng trong tượng hình cổ đại, nét ngang này tượng trưng cho đường chân trời hoặc mặt đất bao la.</li>
+                        <li><strong>Phần dưới cùng (tương tự chữ 勿 - Vật):</strong> Hình dáng những dải cờ bay phấp phới, ở đây được dùng để phác họa những tia nắng chói lọi đang tỏa rạng, chiếu rọi xuống muôn nơi.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/bình minh"):</h4>
+                        <p>"Vào lúc sáng sớm, khi <span class="highlight-word">mặt trời (日)</span> vừa vươn mình nhô lên khỏi <span class="highlight-word">đường chân trời (一)</span>, muôn vàn <span class="highlight-word">tia nắng (勿)</span> bắt đầu rọi xuống đánh thức vạn vật, mở ra một không gian vô cùng <span class="highlight-word">bừng sáng và rực rỡ (昜)</span>."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "năng lượng tự nhiên"):</h4>
+                        <p>"Hình ảnh <span class="highlight-word">mặt trời (日)</span> tỏa <span class="highlight-word">ánh sáng (勿)</span> sưởi ấm khắp <span class="highlight-word">mặt đất (一)</span> mênh mông chính là cội nguồn của khí <span class="highlight-word">dương (昜)</span>, đem lại nguồn năng lượng sống dồi dào cho vạn vật sinh sôi."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-co" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">故</div>
+                    <div class="word-info">
+                        <h2>Cố</h2>
+                        <p class="meaning">Nguyên nhân, lý do, chuyện xưa cũ, vốn có</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>古 (Cổ):</strong> Cũ, xưa. (Bản thân chữ Cổ gồm chữ 十 - Mười ở trên và chữ 口 - Miệng ở dưới, ngụ ý câu chuyện được truyền miệng qua hàng chục thế hệ thì sẽ thành chuyện cổ xưa).</li>
+                        <li><strong>攵 (Phộc):</strong> Hành động tác động vào, đánh nhẹ, tay cầm roi/nhánh cây.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/làng quê"):</h4>
+                        <p>"Người nông dân vung <span class="highlight-word">nhánh cây (攵)</span> lùa đàn trâu về chuồng theo con đường đất <span class="highlight-word">cũ (古)</span> quen thuộc, thói quen lặp đi lặp lại từ bao đời nay ấy đã trở thành một hình ảnh <span class="highlight-word">cố (故)</span> hữu, một nét đẹp vốn có của làng quê."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "chiêm nghiệm tự nhiên"):</h4>
+                        <p>"Mọi sự vật hiện tượng sinh ra hay mất đi đều có <span class="highlight-word">nguyên nhân (故)</span> của nó. Thường là do những mầm mống đã được gieo từ ngày <span class="highlight-word">xưa (古)</span>, kết hợp với một <span class="highlight-word">tác động (攵)</span> tự nhiên nào đó ở hiện tại mà nảy nở thành quả."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-moc-tam" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">沐</div>
+                    <div class="word-info">
+                        <h2>Mộc</h2>
+                        <p class="meaning">Tắm gội (gội đầu), gột rửa, dầm mưa, chịu ân trạch</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>氵 (Thủy):</strong> Nước, dòng nước mát lành.</li>
+                        <li><strong>木 (Mộc):</strong> Cây cối, gỗ.</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Người lữ khách múc một gáo <span class="highlight-word">nước (氵)</span> mát lạnh đổ lên người để <span class="highlight-word">tắm gội (沐)</span> ngay dưới gốc <span class="highlight-word">cây (木)</span> cổ thụ, rũ bỏ hết mọi bụi đường mệt nhọc."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "tươi mát/tưới tắm"):</h4>
+                        <p>"Những giọt <span class="highlight-word">nước (氵)</span> mưa rơi xuống tưới <span class="highlight-word">tắm (沐)</span> cho <span class="highlight-word">cây cối (木)</span> trong rừng, giúp chúng gột rửa lớp bụi bặm và vươn mình xanh mướt đầy sức sống."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-duc" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">浴</div>
+                    <div class="word-info">
+                        <h2>Dục</h2>
+                        <p class="meaning">Tắm, ngâm mình trong nước, tắm rửa</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>氵 (Thủy):</strong> Nước, dòng nước, khe suối.</li>
+                        <li><strong>谷 (Cốc):</strong> Thung lũng, khe núi (nơi thường có dòng suối chảy qua).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/thiên nhiên"):</h4>
+                        <p>"Giữa trưa hè oi ả, người tiều phu tìm đến một mạch <span class="highlight-word">nước (氵)</span> suối trong veo chảy róc rách dưới đáy <span class="highlight-word">thung lũng (谷)</span> sâu thẳm để ngâm mình <span class="highlight-word">tắm mát (浴)</span>, hòa quyện trọn vẹn với thiên nhiên."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic trực diện"):</h4>
+                        <p>"Để có thể <span class="highlight-word">tắm (浴)</span> rửa thỏa thích, người xưa thường đi men theo các <span class="highlight-word">khe núi (谷)</span> để tìm những nơi có <span class="highlight-word">dòng nước (氵)</span> suối dồi dào và sạch sẽ nhất trút xuống."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            <article id="word-nghi" class="word-card">
+                <div class="word-header">
+                    <div class="word-character">宜</div>
+                    <div class="word-info">
+                        <h2>Nghi</h2>
+                        <p class="meaning">Thích hợp, nên, hòa thuận, tiện nghi</p>
+                    </div>
+                </div>
+
+                <div class="components">
+                    <h3>Các bộ phận cấu thành:</h3>
+                    <ul>
+                        <li><strong>宀 (Miên):</strong> Mái nhà, mái che.</li>
+                        <li>且 (Thả): Ngoài ra, vả lại (trong tượng hình cổ đại, phần này vẽ hình những miếng thịt được xếp chồng lên nhau trên bàn thờ hoặc bàn ăn).</li>
+                    </ul>
+                </div>
+
+                <div class="mnemonics">
+                    <h3>Mẹo ghi nhớ (Mnemonics):</h3>
+                    
+                    <div class="story">
+                        <h4>Câu chuyện 1 (Hệ "mộc mạc/gia đình"):</h4>
+                        <p>"Dưới <span class="highlight-word">mái nhà (宀)</span> ấm cúng, thức ăn được <span class="highlight-word">xếp chồng (且)</span> đầy đủ và tươm tất, tạo nên một không gian sống vô cùng <span class="highlight-word">thích hợp (宜)</span> và thuận hòa cho cả gia đình."</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>Câu chuyện 2 (Hệ "logic/sắp đặt"):</h4>
+                        <p>"Mọi sự trên đời đều có cái <span class="highlight-word">thích nghi (宜)</span> của nó; cũng như đồ đạc trong <span class="highlight-word">nhà (宀)</span> nếu được <span class="highlight-word">sắp xếp (且)</span> đúng vị trí thì sẽ tạo ra sự tiện lợi tối đa."</p>
+                    </div>
+                </div>
+
+                <a href="#top" class="back-to-top">↑ Về đầu trang</a>
+            </article>
+            </section>
     </main>
 
 </body>
